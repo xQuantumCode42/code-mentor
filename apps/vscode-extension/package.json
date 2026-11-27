@@ -1,0 +1,25 @@
+{
+  "name":"codementor","displayName":"CodeMentor",
+  "description":"在真實程式中思考、練習與理解的三模式學習工具（開發預覽）",
+  "version":"0.1.0","publisher":"codementor-local","license":"UNLICENSED",
+  "engines":{"vscode":"^1.105.0"},"categories":["Education","Programming Languages"],
+  "main":"./out/extension.js",
+  "activationEvents":["onCommand:codementor.open","onCommand:codementor.selection"],
+  "capabilities":{"untrustedWorkspaces":{"supported":false},"virtualWorkspaces":false},
+  "contributes":{
+    "commands":[
+      {"command":"codementor.open","title":"CodeMentor: 開啟學習工作台"},
+      {"command":"codementor.selection","title":"CodeMentor: 使用選取內容學習"}
+    ],
+    "menus":{"editor/context":[{"command":"codementor.selection","when":"editorHasSelection && isWorkspaceTrusted","group":"navigation"}]},
+    "configuration":{
+      "title":"CodeMentor",
+      "properties":{
+        "codementor.codexPath":{"type":"string","default":"","scope":"machine","description":"Codex 執行檔路徑。留空優先使用 OpenAI VS Code Extension 的內建 Codex，否則使用 PATH。"},
+        "codementor.model":{"type":"string","default":"","scope":"machine","description":"模型識別字，留空由官方 Provider 選擇。"},
+        "codementor.excludedPaths":{"type":"array","items":{"type":"string"},"default":[],"description":"額外排除的工作區相對檔案或目錄前綴。"},
+        "codementor.localCheckIntervalSeconds":{"type":"number","default":60,"minimum":15,"maximum":3600,"description":"本機來源新鮮度檢查間隔（秒）。此版本不做背景模型分析。"}
+      }
+    }
+  }
+}

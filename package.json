@@ -1,0 +1,33 @@
+{
+  "name": "codementor",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22",
+    "npm": ">=11"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/bundle.cjs",
+    "test": "tsc -p tsconfig.json && node --test dist/tests/*.test.js",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "package": "npm run build && node scripts/package.cjs",
+    "spike": "npm run build && node dist/scripts/spike.js",
+    "test:host": "npm run build && node scripts/run-host-smoke.cjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "22.19.1",
+    "@types/vscode": "1.105.0",
+    "esbuild": "0.25.12",
+    "@vscode/vsce": "3.7.1",
+    "@types/sql.js": "1.4.9"
+  },
+  "dependencies": {
+    "sql.js": "1.13.0"
+  },
+  "packageManager": "npm@11.20.0"
+}

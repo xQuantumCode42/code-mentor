@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.spike/
+.npm-cache/
+artifacts/
+apps/vscode-extension/out/
+*.vsix
+*.sqlite*
+.env*
+
+*.log
